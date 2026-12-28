@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Web Mastery — Modern dark contextual navigation bar.">
+  <title>Web Mastery</title>
+  <link rel="stylesheet" href="portfolio.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="portfolio.js" defer></script>
+</head>
+<body>
+  <header class="navbar-shell" id="navbar-shell">
+    <div class="navbar" role="banner">
+      <!-- Two-Row Stacked Emblem + Pen-Tool Sliced Brand Logo -->
+      <a href="#home" class="brand" aria-label="Web Mastery Home">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="40" height="40" fill="none">
+            <defs>
+              <linearGradient id="wm-top-grad" x1="6" y1="6" x2="34" y2="18" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2dd4bf"></stop>
+                <stop offset="100%" stop-color="#38bdf8"></stop>
+              </linearGradient>
+              <linearGradient id="wm-bottom-grad" x1="6" y1="22" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8"></stop>
+                <stop offset="100%" stop-color="#2dd4bf"></stop>
+              </linearGradient>
+            </defs>
+            <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="10.25" fill="#0b0f17" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"></rect>
+            <!-- Row 1: Upper W mark -->
+            <path d="M8.5 7.5 13.5 16.8 20 10.6 26.5 16.8 31.5 7.5" stroke="url(#wm-top-grad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+            <!-- Row 2: Lower W/M mirrored mark -->
+            <path d="M8.5 32.5 13.5 23.2 20 29.4 26.5 23.2 31.5 32.5" stroke="url(#wm-bottom-grad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"></path>
+          </svg>
+        </span>
+
+        <span class="brand-name">Web Mastery</span>
+      </a>
+
+      <!-- Contextual Navigation Links -->
+      <nav class="nav-menu" id="nav-menu" aria-label="Primary navigation">
+        <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
+        <ul class="nav-list">
+          <li>
+            <a
+              href="#home"
+              class="nav-link is-active"
+              aria-current="page"
+            >
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 10.5 12 3l9 7.5"></path>
+                <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+                <path d="M9.5 21v-6h5v6"></path>
+              </svg>
+              <span>Home</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="#about"
+              class="nav-link"
+            >
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path>
+              </svg>
+              <span>About</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="#services"
+              class="nav-link"
+            >
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 3 21 7.5 12 12 3 7.5 12 3"></polygon>
+                <polyline points="3 12 12 16.5 21 12"></polyline>
+                <polyline points="3 16.5 12 21 21 16.5"></polyline>
+              </svg>
+              <span>Services</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="#contact"
+              class="nav-link"
+            >
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <polyline points="3.5 6.5 12 13 20.5 6.5"></polyline>
+              </svg>
+              <span>Contact</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="#blog"
+              class="nav-link"
+            >
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"></path>
+                <line x1="8" y1="9" x2="16" y2="9"></line>
+                <line x1="8" y1="13" x2="16" y2="13"></line>
+                <line x1="8" y1="17" x2="12" y2="17"></line>
+              </svg>
+              <span>Blog</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Focused Animated CTA + Mobile Toggle -->
+      <div class="nav-actions">
+        <a href="#contact" class="book-cta" id="book-cta">
+          <svg class="cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>Book a Service</span>
+        </a>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-controls="nav-menu"
+          aria-expanded="false"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
+      </div>
+
+      <!-- Subtle scroll progress hairline -->
+      <span class="scroll-progress" id="scroll-progress" aria-hidden="true"></span>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero" aria-label="Introduction">
+      <div class="hero-stage">
+        <!-- Initial State: Centered Split-Ready Name -->
+        <div class="hero-intro" id="hero-intro">
+          <h1 class="hero-title" id="hero-title" aria-label="Moin Khan">
+            <span class="hero-word hero-word--left" id="hero-word-left" aria-hidden="true">
+              <span class="hero-char">M</span><span class="hero-char">o</span><span class="hero-char">i</span><span class="hero-char">n</span>
+            </span>
+            <span class="hero-word hero-word--right" id="hero-word-right" aria-hidden="true">
+              <span class="hero-char">K</span><span class="hero-char">h</span><span class="hero-char">a</span><span class="hero-char">n</span>
+            </span>
+          </h1>
+          <div class="hero-scroll-cue" id="hero-scroll-cue" aria-hidden="true">
+            <span>Scroll to explore</span>
+            <span class="hero-scroll-line"></span>
+          </div>
+        </div>
+
+        <!-- Revealed on Scroll: Designations & Info Rising from Bottom -->
+        <div class="hero-details" id="hero-details">
+          <p class="hero-eyebrow hero-reveal-item">Moin Khan &middot; Sylhet, Bangladesh</p>
+
+          <div class="hero-designations hero-reveal-item">
+            <p class="hero-role">Full Stack Web Developer</p>
+            <p class="hero-role hero-role--accent">Tech Trainer</p>
+          </div>
+
+          <ul class="hero-focus hero-reveal-item" aria-label="Key areas">
+            <li>
+              <a href="#full-stack-engineering" class="hero-focus-link" data-focus-target="full-stack-engineering">
+                <span>Full Stack Engineering</span>
+                <svg class="focus-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="8 7 17 7 17 16"></polyline>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="#modern-web-ui" class="hero-focus-link" data-focus-target="modern-web-ui">
+                <span>Modern Web UI</span>
+                <svg class="focus-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="8 7 17 7 17 16"></polyline>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="#hands-on-mentorship" class="hero-focus-link" data-focus-target="hands-on-mentorship">
+                <span>Hands-on Mentorship</span>
+                <svg class="focus-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="8 7 17 7 17 16"></polyline>
+                </svg>
+              </a>
+            </li>
+          </ul>
+
+          <p class="hero-bio hero-reveal-item">
+            Web developer who builds fast, minimal web applications and teaches how it is done.
+          </p>
+
+          <div class="hero-actions hero-reveal-item">
+            <a href="#projects" class="hero-btn hero-btn--primary">See my work</a>
+            <a href="#contact" class="hero-btn hero-btn--secondary">Contact Me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about" aria-label="About Moin Khan">
+      <div class="about-sticky">
+        <div class="about-inner">
+          <p class="about-code" aria-label="const moin equals roles Developer, Trainer, AI Explorer">
+            <span class="about-code-muted">const moin = { roles: [</span><span class="about-role-token is-active" data-role-index="0">"Developer"</span><span class="about-code-muted">, </span><span class="about-role-token" data-role-index="1">"Trainer"</span><span class="about-code-muted">, </span><span class="about-role-token" data-role-index="2">"AI Explorer"</span><span class="about-code-muted">] };</span>
+          </p>
+
+          <div
+            class="about-deck"
+            id="about-deck"
+            tabindex="0"
+            role="region"
+            aria-roledescription="card stack"
+            aria-label="Moin Khan roles — drag, swipe, scroll, or use arrow keys"
+          >
+            <article class="about-card" data-card-index="0">
+              <p class="about-card-label">moin.roles[0]</p>
+              <h2 class="about-card-title">Developer</h2>
+              <p class="about-card-text">
+                I build full stack websites, from the first line of HTML to the live site.
+              </p>
+            </article>
+
+            <article class="about-card" data-card-index="1">
+              <p class="about-card-label">moin.roles[1]</p>
+              <h2 class="about-card-title">Trainer</h2>
+              <p class="about-card-text">
+                Since 2021 I've been teaching web, Excel and AI at The IT Aid, Sylhet.
+              </p>
+            </article>
+
+            <article class="about-card" data-card-index="2">
+              <p class="about-card-label">moin.roles[2]</p>
+              <h2 class="about-card-title">AI Explorer</h2>
+              <p class="about-card-text">
+                I test new AI tools and bring what works into my classes and my code.
+              </p>
+            </article>
+          </div>
+
+          <div class="about-controls" id="about-controls">
+            <p class="about-counter" id="about-counter" aria-live="polite">1 / 3</p>
+            <div class="about-nav-buttons">
+              <button type="button" class="about-btn" id="about-prev" aria-label="Previous role" disabled>
+                Previous
+              </button>
+              <button type="button" class="about-btn" id="about-next" aria-label="Next role">
+                Next
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="site-section" aria-labelledby="skills-heading">
+      <div class="section-shell">
+        <header class="section-head">
+          <p class="section-kicker">02 / Skills</p>
+          <h2 class="section-heading" id="skills-heading">Tools &amp; stack I build and teach with.</h2>
+          <p class="section-sub">
+            Focused on durable web fundamentals, full stack architecture, and practical AI workflows.
+          </p>
+        </header>
+
+        <div class="skills-grid">
+          <article class="panel-card">
+            <div class="panel-top">
+              <span class="panel-index">01</span>
+              <h3 class="panel-title">Frontend</h3>
+            </div>
+            <p class="panel-desc">Clean, responsive, accessible interfaces engineered for speed.</p>
+            <ul class="chip-list">
+              <li>HTML5 Semantics</li>
+              <li>CSS Grid &amp; Flexbox</li>
+              <li>Vanilla JavaScript</li>
+              <li>Responsive Layout</li>
+              <li>Web Accessibility</li>
+            </ul>
+          </article>
+
+          <article class="panel-card">
+            <div class="panel-top">
+              <span class="panel-index">02</span>
+              <h3 class="panel-title">Backend</h3>
+            </div>
+            <p class="panel-desc">Reliable APIs, structured data models, and production deployment.</p>
+            <ul class="chip-list">
+              <li>Node.js</li>
+              <li>REST APIs</li>
+              <li>Authentication</li>
+              <li>SQL &amp; NoSQL</li>
+              <li>Server Deployment</li>
+            </ul>
+          </article>
+
+          <article class="panel-card">
+            <div class="panel-top">
+              <span class="panel-index">03</span>
+              <h3 class="panel-title">AI &amp; Workflow</h3>
+            </div>
+            <p class="panel-desc">Practical AI tooling tested and integrated into daily engineering.</p>
+            <ul class="chip-list">
+              <li>AI-Assisted Coding</li>
+              <li>Prompt Design</li>
+              <li>Git &amp; GitHub</li>
+              <li>Performance Audits</li>
+              <li>Excel Automation</li>
+            </ul>
+          </article>
+
+          <article class="panel-card">
+            <div class="panel-top">
+              <span class="panel-index">04</span>
+              <h3 class="panel-title">Training</h3>
+            </div>
+            <p class="panel-desc">Hands-on instruction at The IT Aid, Sylhet since 2021.</p>
+            <ul class="chip-list">
+              <li>Web Dev Cohorts</li>
+              <li>Curriculum Design</li>
+              <li>Live Code Reviews</li>
+              <li>1-on-1 Mentorship</li>
+              <li>Portfolio Coaching</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="site-section" aria-labelledby="services-heading">
+      <div class="section-shell">
+        <header class="section-head">
+          <p class="section-kicker">03 / Services</p>
+          <h2 class="section-heading" id="services-heading">How I can help you ship or learn.</h2>
+          <p class="section-sub">
+            Clear scope, clean code, and direct communication from kickoff to launch.
+          </p>
+        </header>
+
+        <div class="services-grid">
+          <article class="panel-card service-card">
+            <div class="panel-top">
+              <span class="panel-index">01</span>
+              <h3 class="panel-title">Full Stack Websites</h3>
+            </div>
+            <p class="panel-desc">
+              Complete custom websites and web apps built from scratch—fast frontend, structured backend, and clean deployment.
+            </p>
+            <ul class="bullet-list">
+              <li>Business &amp; portfolio websites</li>
+              <li>Custom dashboards &amp; REST APIs</li>
+              <li>Performance &amp; SEO-ready markup</li>
+            </ul>
+            <a href="#contact" class="inline-action">Discuss a project &rarr;</a>
+          </article>
+
+          <article class="panel-card service-card">
+            <div class="panel-top">
+              <span class="panel-index">02</span>
+              <h3 class="panel-title">UI Redesign &amp; Speed</h3>
+            </div>
+            <p class="panel-desc">
+              Turning cluttered or slow pages into minimal, mobile-friendly interfaces that load quickly on any connection.
+            </p>
+            <ul class="bullet-list">
+              <li>Mobile-first 360px to desktop polish</li>
+              <li>Zero-bloat HTML &amp; CSS refactoring</li>
+              <li>Keyboard &amp; accessibility cleanup</li>
+            </ul>
+            <a href="#contact" class="inline-action">Request an audit &rarr;</a>
+          </article>
+
+          <article class="panel-card service-card">
+            <div class="panel-top">
+              <span class="panel-index">03</span>
+              <h3 class="panel-title">Tech Training &amp; Workshops</h3>
+            </div>
+            <p class="panel-desc">
+              Practical web development, Excel, and AI workflow sessions for students, teams, and organizations in Sylhet or online.
+            </p>
+            <ul class="bullet-list">
+              <li>Structured beginner-to-job batches</li>
+              <li>Practical AI productivity workshops</li>
+              <li>Project mentorship &amp; code reviews</li>
+            </ul>
+            <a href="#contact" class="inline-action">Book a session &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="site-section" aria-labelledby="projects-heading">
+      <div class="section-shell">
+        <header class="section-head section-head--row">
+          <div>
+            <p class="section-kicker">04 / Projects</p>
+            <h2 class="section-heading" id="projects-heading">Selected work.</h2>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-chip is-active" data-project-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-chip" data-project-filter="fullstack" aria-pressed="false">Full Stack</button>
+            <button type="button" class="filter-chip" data-project-filter="frontend" aria-pressed="false">Frontend</button>
+            <button type="button" class="filter-chip" data-project-filter="training" aria-pressed="false">Training &amp; AI</button>
+          </div>
+        </header>
+
+        <div class="projects-grid" id="projects-grid">
+          <article class="panel-card project-card" data-project-category="training">
+            <div class="project-body">
+              <span class="project-tag">Training &amp; AI</span>
+              <h3 class="panel-title">BatchFlow LMS</h3>
+              <p class="panel-desc">
+                Lightweight student portal for web design cohorts to access weekly class materials, submit assignments, and track progress.
+              </p>
+            </div>
+            <div class="project-foot">
+              <ul class="chip-list">
+                <li>HTML5</li>
+                <li>CSS Grid</li>
+                <li>Vanilla JS</li>
+                <li>SQL</li>
+              </ul>
+              <div class="project-links">
+                <a href="#contact" class="inline-action">Request Demo</a>
+                <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer" class="inline-action">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel-card project-card" data-project-category="fullstack">
+            <div class="project-body">
+              <span class="project-tag">Full Stack</span>
+              <h3 class="panel-title">Sylhet Local Index</h3>
+              <p class="panel-desc">
+                Fast, searchable directory for discovering verified local businesses and services across Sylhet with instant filtering.
+              </p>
+            </div>
+            <div class="project-foot">
+              <ul class="chip-list">
+                <li>Node.js</li>
+                <li>REST API</li>
+                <li>Vanilla JS</li>
+                <li>Responsive UI</li>
+              </ul>
+              <div class="project-links">
+                <a href="#contact" class="inline-action">Request Demo</a>
+                <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer" class="inline-action">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel-card project-card" data-project-category="training">
+            <div class="project-body">
+              <span class="project-tag">Training &amp; AI</span>
+              <h3 class="panel-title">PromptLab Classroom</h3>
+              <p class="panel-desc">
+                Curated interactive prompt library and real-world workflow exercises used in live AI and Excel training sessions.
+              </p>
+            </div>
+            <div class="project-foot">
+              <ul class="chip-list">
+                <li>AI Workflows</li>
+                <li>HTML &amp; CSS</li>
+                <li>Vanilla JS</li>
+              </ul>
+              <div class="project-links">
+                <a href="#contact" class="inline-action">Request Demo</a>
+                <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer" class="inline-action">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel-card project-card" data-project-category="frontend">
+            <div class="project-body">
+              <span class="project-tag">Frontend</span>
+              <h3 class="panel-title">DarkGrid UI Patterns</h3>
+              <p class="panel-desc">
+                Zero-dependency dark-mode component patterns built strictly with semantic HTML, CSS Grid, Flexbox, and native browser APIs.
+              </p>
+            </div>
+            <div class="project-foot">
+              <ul class="chip-list">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>Accessibility</li>
+              </ul>
+              <div class="project-links">
+                <a href="#contact" class="inline-action">Request Demo</a>
+                <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer" class="inline-action">GitHub</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="site-section" aria-labelledby="blog-heading">
+      <div class="section-shell">
+        <header class="section-head">
+          <p class="section-kicker">05 / Blog</p>
+          <h2 class="section-heading" id="blog-heading">Short notes on web &amp; teaching.</h2>
+          <p class="section-sub">
+            Practical lessons from building client projects and teaching classes in Sylhet.
+          </p>
+        </header>
+
+        <div class="blog-list">
+          <article class="blog-item">
+            <div class="blog-meta">
+              <span>Web Fundamentals</span>
+              <span>3 min read</span>
+            </div>
+            <div class="blog-main">
+              <h3 class="blog-title">Why I Still Teach Plain CSS Grid Before Any Framework</h3>
+              <p class="blog-excerpt">
+                Students who master Flexbox and CSS Grid first debug layout issues ten times faster when they later pick up any library.
+              </p>
+              <div class="blog-note" id="blog-note-1" hidden>
+                <p>
+                  Frameworks change every few years, but layout fundamentals stay constant. In every batch at The IT Aid, starting with raw HTML and plain CSS Grid builds real spatial intuition—so students understand why elements wrap, shrink, or overflow instead of guessing utility classes.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="blog-toggle"
+              aria-expanded="false"
+              aria-controls="blog-note-1"
+            >
+              Read note
+            </button>
+          </article>
+
+          <article class="blog-item">
+            <div class="blog-meta">
+              <span>Interaction</span>
+              <span>4 min read</span>
+            </div>
+            <div class="blog-main">
+              <h3 class="blog-title">Scroll-Driven Interfaces Without Hijacking the User's Wheel</h3>
+              <p class="blog-excerpt">
+                Using native sticky containers and passive scroll listeners keeps motion fluid while preserving natural scrolling on mobile.
+              </p>
+              <div class="blog-note" id="blog-note-2" hidden>
+                <p>
+                  Overriding wheel events breaks trackpad momentum and frustrates visitors. Treating scroll position as the single source of truth—paired with touch-action: pan-y and a reduced-motion fallback—gives smooth choreography without ever trapping the page.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="blog-toggle"
+              aria-expanded="false"
+              aria-controls="blog-note-2"
+            >
+              Read note
+            </button>
+          </article>
+
+          <article class="blog-item">
+            <div class="blog-meta">
+              <span>AI &amp; Classrooms</span>
+              <span>3 min read</span>
+            </div>
+            <div class="blog-main">
+              <h3 class="blog-title">Bringing AI Tools Into Coding Classes Without Skipping Basics</h3>
+              <p class="blog-excerpt">
+                AI speeds up builders who can read and verify code; teaching learners how to inspect output matters more than generating it.
+              </p>
+              <div class="blog-note" id="blog-note-3" hidden>
+                <p>
+                  Testing new AI tools daily helps me filter hype from what actually saves time. In class, we treat AI as a fast pair-programmer: always define clear constraints, verify the result at real mobile and desktop widths, and never ship code you cannot explain line by line.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="blog-toggle"
+              aria-expanded="false"
+              aria-controls="blog-note-3"
+            >
+              Read note
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="site-section" aria-labelledby="contact-heading">
+      <div class="section-shell">
+        <header class="section-head">
+          <p class="section-kicker">06 / Contact</p>
+          <h2 class="section-heading" id="contact-heading">Let's build or learn together.</h2>
+          <p class="section-sub">
+            Have a website project, a training inquiry, or a question? Send a quick message below.
+          </p>
+        </header>
+
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="contact-block">
+              <span class="contact-label">Email</span>
+              <div class="contact-email-row">
+                <a id="contact-email-link" href="mailto:moin.khan@example.com" class="contact-email">
+                  moin.khan@example.com
+                </a>
+                <button type="button" class="copy-btn" id="copy-email-btn">Copy</button>
+              </div>
+            </div>
+
+            <div class="contact-block">
+              <span class="contact-label">Location</span>
+              <p class="contact-text">Sylhet, Bangladesh &middot; The IT Aid</p>
+            </div>
+
+            <div class="contact-block">
+              <span class="contact-label">Social</span>
+              <ul class="social-row">
+                <li>
+                  <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer" class="social-pill">
+                    GitHub
+                  </a>
+                </li>
+                <li>
+                  <a href="https://linkedin.com/in/your-username" target="_blank" rel="noopener noreferrer" class="social-pill">
+                    LinkedIn
+                  </a>
+                </li>
+                <li>
+                  <a href="https://facebook.com/your-username" target="_blank" rel="noopener noreferrer" class="social-pill">
+                    Facebook
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <form id="contact-form" class="panel-card contact-form" novalidate>
+            <div class="field-group">
+              <label for="contact-name">Name</label>
+              <input type="text" id="contact-name" name="name" placeholder="Your full name" autocomplete="name" required>
+            </div>
+
+            <div class="field-group">
+              <label for="contact-email">Email</label>
+              <input type="email" id="contact-email" name="email" placeholder="you@example.com" autocomplete="email" required>
+            </div>
+
+            <div class="field-group">
+              <label for="contact-topic">Topic</label>
+              <select id="contact-topic" name="topic">
+                <option value="Website Project">Website Project</option>
+                <option value="Training or Workshop">Training or Workshop</option>
+                <option value="General Inquiry">General Inquiry</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" name="message" rows="4" placeholder="Tell me briefly about your project or training goals..." required></textarea>
+            </div>
+
+            <button type="submit" class="hero-btn hero-btn--primary form-submit">Send Message</button>
+            <p id="contact-status" class="contact-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dedicated Focus Detail View (opens when a focus pill is clicked) -->
+    <div
+      class="focus-modal"
+      id="focus-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="focus-modal-title"
+      hidden
+    >
+      <div class="focus-modal-backdrop" data-focus-close></div>
+      <div class="focus-modal-dialog" tabindex="-1">
+        <div class="focus-modal-header">
+          <div class="focus-modal-tabs" role="tablist" aria-label="Focus areas">
+            <button type="button" class="focus-tab" role="tab" data-focus-switch="full-stack-engineering">Full Stack Engineering</button>
+            <button type="button" class="focus-tab" role="tab" data-focus-switch="modern-web-ui">Modern Web UI</button>
+            <button type="button" class="focus-tab" role="tab" data-focus-switch="hands-on-mentorship">Hands-on Mentorship</button>
+          </div>
+          <button type="button" class="focus-close-btn" id="focus-close-btn" aria-label="Close details" data-focus-close>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <section class="focus-panel" id="full-stack-engineering" hidden>
+          <p class="focus-panel-kicker">01 / Specialization</p>
+          <h2 class="focus-panel-title" id="focus-modal-title">Full Stack Engineering</h2>
+          <p class="focus-panel-desc">
+            End-to-end web application development—from clean frontend architecture to scalable backend APIs,
+            authentication, database modeling, and reliable deployment.
+          </p>
+          <ul class="focus-panel-list">
+            <li>RESTful API design &amp; server-side business logic</li>
+            <li>Structured SQL &amp; NoSQL database architecture</li>
+            <li>Security best practices, performance tuning &amp; production rollout</li>
+          </ul>
+          <div class="focus-panel-actions">
+            <a href="#contact" class="hero-btn hero-btn--primary" data-focus-close>Start a Project</a>
+            <button type="button" class="hero-btn hero-btn--secondary" data-focus-close>Back to Hero</button>
+          </div>
+        </section>
+
+        <section class="focus-panel" id="modern-web-ui" hidden>
+          <p class="focus-panel-kicker">02 / Specialization</p>
+          <h2 class="focus-panel-title">Modern Web UI</h2>
+          <p class="focus-panel-desc">
+            Minimal, dark-first interfaces built on solid HTML, CSS Grid, Flexbox, and vanilla JavaScript—crafted
+            for instant load speed, clarity, and smooth interaction on every screen size.
+          </p>
+          <ul class="focus-panel-list">
+            <li>Responsive mobile-first layouts from 360px to ultrawide displays</li>
+            <li>Accessible semantics, keyboard support &amp; crisp visual hierarchy</li>
+            <li>Lightweight scroll &amp; micro-interactions without bloat</li>
+          </ul>
+          <div class="focus-panel-actions">
+            <a href="#projects" class="hero-btn hero-btn--primary" data-focus-close>See My Work</a>
+            <button type="button" class="hero-btn hero-btn--secondary" data-focus-close>Back to Hero</button>
+          </div>
+        </section>
+
+        <section class="focus-panel" id="hands-on-mentorship" hidden>
+          <p class="focus-panel-kicker">03 / Tech Training</p>
+          <h2 class="focus-panel-title">Hands-on Mentorship</h2>
+          <p class="focus-panel-desc">
+            Practical web development training and 1-on-1 mentorship in Sylhet and online—helping learners
+            master real-world coding workflows instead of just watching tutorials.
+          </p>
+          <ul class="focus-panel-list">
+            <li>Structured HTML, CSS, JavaScript &amp; full stack bootcamp cohorts</li>
+            <li>Live project-based workshops &amp; line-by-line code reviews</li>
+            <li>Portfolio guidance &amp; career preparation for aspiring developers</li>
+          </ul>
+          <div class="focus-panel-actions">
+            <a href="#contact" class="hero-btn hero-btn--primary" data-focus-close>Book a Session</a>
+            <button type="button" class="hero-btn hero-btn--secondary" data-focus-close>Back to Hero</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="section-shell footer-inner">
+      <p class="footer-copy">&copy; <span id="footer-year">2026</span> Moin Khan &middot; Sylhet, Bangladesh</p>
+      <nav class="footer-nav" aria-label="Footer links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
